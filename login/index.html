@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesla Fleet API Login</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 20px; color: #111; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    p { color: #555; font-size: 15px; line-height: 1.45; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin: 12px 0; }
+    button { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Connect Your Tesla</h1>
+  <p>Paste your Tesla Developer App <strong>Client ID</strong> below (not the Client Secret) to open Tesla's permission screen.</p>
+  <input id="cid" type="text" placeholder="Client ID" autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <button id="go">Sign in with Tesla</button>
+  <script>
+    document.getElementById('go').onclick = function () {
+      var cid = document.getElementById('cid').value.trim();
+      if (!cid) { alert('Please paste your Client ID first.'); return; }
+      var state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var params = new URLSearchParams({
+        response_type: 'code',
+        client_id: cid,
+        redirect_uri: 'https://mhelwani1.github.io/callback',
+        scope: 'openid offline_access vehicle_device_data vehicle_cmds vehicle_charging_cmds vehicle_location',
+        state: state
+      });
+      window.location.href = 'https://auth.tesla.com/oauth2/v3/authorize?' + params.toString();
+    };
+  </script>
+</body>
+</html>
